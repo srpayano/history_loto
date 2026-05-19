@@ -1,0 +1,85 @@
+export const LOTTERIES = [
+  {
+    id: 'loterianacional',
+    name: 'Lotería Nacional',
+    shortName: 'LN',
+    description: 'Lotería Nacional Dominicana',
+    schedule: ['Miércoles', 'Sábado'],
+    drawTime: '20:00',
+    color: '#3B82F6',
+    logoUrl: '/images/lotteries/loterianacional.png',
+    active: true,
+  },
+  {
+    id: 'leidsa',
+    name: 'Leidsa',
+    shortName: 'LEIDSA',
+    description: 'Lotería Electrónica Internacional Dominicana',
+    schedule: ['Lunes', 'Miércoles', 'Viernes'],
+    drawTime: '21:00',
+    color: '#8B5CF6',
+    logoUrl: '/images/lotteries/leidsa.png',
+    active: true,
+  },
+  {
+    id: 'loteka',
+    name: 'Loteka',
+    shortName: 'LOTEKA',
+    description: 'Lotería Electrónica Dominicana',
+    schedule: ['Lunes', 'Miércoles', 'Viernes'],
+    drawTime: '20:30',
+    color: '#10B981',
+    logoUrl: '/images/lotteries/loteka.png',
+    active: true,
+  },
+  {
+    id: 'laprimera',
+    name: 'La Primera',
+    shortName: 'PRIMERA',
+    description: 'La Primera Lotería Dominicana',
+    schedule: ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'],
+    drawTime: '19:00',
+    color: '#EF4444',
+    logoUrl: '/images/lotteries/laprimera.png',
+    active: true,
+  },
+  {
+    id: 'real',
+    name: 'Real',
+    shortName: 'REAL',
+    description: 'Lotería Real Dominicana',
+    schedule: ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'],
+    drawTime: '19:30',
+    color: '#F59E0B',
+    logoUrl: '/images/lotteries/real.png',
+    active: true,
+  },
+  {
+    id: 'anguila',
+    name: 'Lotería Anguila',
+    shortName: 'ANGUILLA',
+    description: 'Lotería de Anguila',
+    schedule: ['Lunes', 'Miércoles', 'Viernes'],
+    drawTime: '22:00',
+    color: '#EC4899',
+    logoUrl: '/images/lotteries/anguila.png',
+    active: true,
+  },
+] as const
+
+export const DRAW_STATUS = {
+  COMPLETED: 'completed',
+  PENDING: 'pending',
+  CANCELLED: 'cancelled',
+} as const
+
+export const API_ENDPOINTS = {
+  RESULTS: '/api/results',
+  LIVE_RESULTS: '/api/results/live',
+  LOTTERIES: '/api/lotteries',
+  STATISTICS: '/api/statistics',
+  SEARCH: '/api/search',
+  NEWS: '/api/news',
+} as const
+
+export const PAGINATION_LIMIT = 20
