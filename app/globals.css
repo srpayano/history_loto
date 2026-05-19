@@ -4,15 +4,15 @@
 
 :root {
   --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
+  --background-start-rgb: 250, 250, 250;
   --background-end-rgb: 255, 255, 255;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
+    --background-start-rgb: 10, 10, 10;
+    --background-end-rgb: 20, 20, 20;
   }
 }
 
@@ -24,6 +24,7 @@ body {
       rgb(var(--background-end-rgb))
     )
     rgb(var(--background-start-rgb));
+  font-feature-settings: "rlig" 1, "calt" 1;
 }
 
 @layer utilities {
@@ -35,6 +36,18 @@ body {
     animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   }
   
+  .animate-bounce {
+    animation: bounce 1s infinite;
+  }
+  
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+  
   @keyframes pulse {
     0%, 100% {
       opacity: 1;
@@ -42,5 +55,139 @@ body {
     50% {
       opacity: .5;
     }
+  }
+  
+  @keyframes bounce {
+    0%, 100% {
+      transform: translateY(-25%);
+      animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+    }
+    50% {
+      transform: translateY(0);
+      animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+    }
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  
+  @keyframes slideUp {
+    from {
+      transform: translateY(10px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  
+  /* Custom scrollbar */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #9ca3af transparent;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: #9ca3af;
+    border-radius: 20px;
+  }
+  
+  /* Glass effect */
+  .glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  
+  .glass-dark {
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  /* Gradient backgrounds */
+  .gradient-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  }
+  
+  .gradient-success {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  }
+  
+  .gradient-warning {
+    background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%);
+  }
+  
+  .gradient-danger {
+    background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+  }
+  
+  /* Card hover effects */
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+  }
+  
+  /* Number ball styles */
+  .number-ball {
+    @apply flex h-12 w-12 items-center justify-center rounded-full font-bold text-lg shadow-md transition-transform duration-200 hover:scale-110;
+  }
+  
+  .number-ball-primary {
+    @apply bg-gradient-to-br from-blue-500 to-purple-600 text-white;
+  }
+  
+  .number-ball-secondary {
+    @apply bg-gradient-to-br from-green-500 to-teal-600 text-white;
+  }
+  
+  .number-ball-accent {
+    @apply bg-gradient-to-br from-yellow-500 to-orange-600 text-white;
+  }
+  
+  /* Loading skeleton */
+  .skeleton {
+    @apply animate-pulse bg-gray-200 rounded;
+  }
+  
+  /* Lottery color schemes */
+  .lottery-ln {
+    @apply bg-gradient-to-r from-red-500 to-pink-600;
+  }
+  
+  .lottery-leidsa {
+    @apply bg-gradient-to-r from-blue-500 to-cyan-600;
+  }
+  
+  .lottery-loteka {
+    @apply bg-gradient-to-r from-green-500 to-emerald-600;
+  }
+  
+  .lottery-primera {
+    @apply bg-gradient-to-r from-purple-500 to-violet-600;
+  }
+  
+  .lottery-real {
+    @apply bg-gradient-to-r from-amber-500 to-yellow-600;
+  }
+  
+  .lottery-americana {
+    @apply bg-gradient-to-r from-rose-500 to-pink-600;
   }
 }
